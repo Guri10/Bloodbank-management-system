@@ -4,7 +4,7 @@ require('config.php');
 
 if (isset($_POST["submit"])) {
 	// $sql = "select view_stock('". $_POST["b_grp"] ."')";
-	$b_grp = $_POST['b_grp'];
+	$b_grp = mysqli_real_escape_string($con, $_POST['b_grp']);
 	$sql = "select * from blood_stock where b_grp = '$b_grp' ;";
 	$result = mysqli_query($con, $sql);
 	$insert = true;
